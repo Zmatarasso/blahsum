@@ -1,500 +1,521 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <title>Blahsum</title>
-  
-  <meta name="viewport" content="width=device-width" />
-  <meta name="description" content="Music website coded in HTML, CSS, and JQuery" />
-  <meta name="keywords" content="music, website, template, responsive" />
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-  <link rel="shortcut icon" href="./pictures/icons/favicon-32x32.png" type="image/x-icon" />
-  
-  <link href="https://fonts.googleapis.com/css?family=Tajawal" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css" type="text/css" title="style" />
-  <script src="http://code.jquery.com/jquery-1.9.1.js"></script>
-  <script src='http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
-  <!-- scoll-fix resolves Firefox anchor location bug -->
-  <!-- When clicking a navigation option from a different page it does not accurately go to the intended id tag area. -->
-  <!-- This script reloads the page to force the anchor into the right location -->
-  <script>
-	function now(){
-		window.location.reload(true);
-	}
-  </script>
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://blahsum.com/epk.html">
+<meta property="og:url" content="https://blahsum.com/epk.html">
+<title>Blahsum — Electronic Press Kit</title>
+<meta name="description" content="Blahsum is a psychedelic rap jam band based out of Brooklyn, NY. Electronic press kit.">
+<meta name="theme-color" content="#2A0508">
+<meta property="og:title" content="Blahsum — Electronic press kit">
+<meta property="og:image" content="https://blahsum.com/epk-assets/epk6/blahsum-logo-yellow-red-1600.png">
+<link rel="icon" href="pictures/icons/favicon-32x32.png">
+<link rel="preload" href="epk-assets/epk6/blahsum-logo-yellow-red-1600.webp" as="image" type="image/webp">
+<link rel="preload" href="epk-assets/r2/fonts/SquadaOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="epk-assets/r2/fonts/SpecialElite.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Squada One';font-weight:400;font-display:swap;src:url(epk-assets/r2/fonts/SquadaOne.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-weight:400;font-display:swap;src:url(epk-assets/r2/fonts/SpecialElite.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:500 900;font-display:swap;src:url(epk-assets/shared/fonts/BigShouldersDisplay-normal-fC1_PZJE.woff2) format('woff2')}
+@font-face{font-family:'Permanent Marker';font-weight:400;font-display:swap;src:url(epk-assets/shared/fonts/PermanentMarker-normal-Fh4uPib9.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(epk-assets/shared/fonts/InstrumentSerif-italic-jizHRFtN.woff2) format('woff2')}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:8px 12px;z-index:999}
+.skip:focus{left:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main:focus{outline:none}
+.spotify-frame{width:100%;height:352px;border:0;border-radius:12px;display:block}
+.yt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover}
+iframe.yt{border:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.2vw,16px);grid-auto-flow:dense}
+.grid button{all:unset;cursor:zoom-in;display:block;position:relative;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover}
+.grid .tall{grid-row:span 2}
+@media (max-width:899px){.grid button{aspect-ratio:4/3}.grid .wide{grid-column:span 2}.grid .tall{aspect-ratio:3/4.5}}
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,11vw,190px)}
+  .grid .p1{grid-area:1/1/3/4}.grid .p2{grid-area:1/4/3/5}.grid .p3{grid-area:1/5/2/7}.grid .p4{grid-area:2/5/3/7}
+  .grid .p5{grid-area:3/2/5/5}.grid .p6{grid-area:3/5/5/7}.grid .p7{grid-area:3/1/5/2}
+  .grid .p8{grid-area:5/1/7/4}.grid .p9{grid-area:5/4/6/6}.grid .p10{grid-area:5/6/7/7}.grid .p11{grid-area:6/4/7/6}
+  .grid .p12{grid-area:7/1/9/4}.grid .p13{grid-area:7/4/9/7}
+}
+dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;display:none;place-items:center;overflow:hidden}
+dialog.lb[open]{display:grid}
+dialog.lb::backdrop{background:rgba(0,0,0,.93)}
+dialog.lb .in{display:grid;gap:10px;justify-items:center;padding:16px;max-width:100%}
+dialog.lb img{max-width:min(94vw,1600px);max-height:80dvh;width:auto;height:auto;border:2px solid #fff}
+dialog.lb .bar{display:flex;gap:16px;align-items:center;color:#fff;font:14px/1.3 system-ui,sans-serif;flex-wrap:wrap;justify-content:center}
+dialog.lb a{color:#fff}
+.lb-x{all:unset;cursor:pointer;position:fixed;top:14px;right:16px;color:#fff;font:700 15px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border:2px solid #fff}
+dialog.lb :focus-visible{outline:3px solid #fff;outline-offset:3px}
+::view-transition-group(lb-photo){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,0,1)}
+
+
+:root{--paper:#FFF4C2;--ink:#2A0508;--grey:#F6DE8A;--mute:#6b3a2c;--red:#D22F3C;--yel:#EEDC00;--maroon:#400508;--pad:clamp(14px,3vw,44px);
+  --type:'Special Elite','Courier New',monospace;--cut:'Squada One','Arial Narrow',Impact,sans-serif;--big:'Big Shoulders Display',Impact,sans-serif;--hand:'Permanent Marker','Comic Sans MS',cursive;
+  --ease:cubic-bezier(.2,.7,0,1);color-scheme:light}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--type)}
+/* photocopier toner specks + edge burn */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.32;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 0 0 0 -9.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;box-shadow:inset 0 0 clamp(40px,8vw,120px) rgba(0,0,0,.16)}
+:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.mast{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad);background:var(--paper);border-bottom:3px solid var(--ink)}
+.mast .id{font:400 26px/1 var(--cut);letter-spacing:.06em;text-decoration:none;background:var(--ink);color:var(--paper);padding:4px 10px 2px}
+.mast ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.mast nav a{display:block;text-decoration:none;font:400 15px/1 var(--type);text-transform:uppercase;padding:7px 9px;border:2px solid var(--ink);background:var(--paper);transition:transform .2s var(--ease),background .2s,color .2s}
+.mast nav li:nth-child(odd) a{transform:rotate(-2deg)}.mast nav li:nth-child(even) a{transform:rotate(1.5deg)}
+.mast nav a:hover,.mast nav a:focus-visible{background:var(--ink);color:var(--paper);transform:rotate(0) scale(1.06)}
+@media (max-width:640px){.mast nav li:first-child{display:none}.mast nav a{font-size:12.5px;padding:6px 6px}.mast ul{gap:4px}.mast .id{font-size:20px}}
+/* flyer */
+.flyer{padding:clamp(18px,3vw,40px) var(--pad) 0}
+.sheet{position:relative;max-width:1320px;margin:0 auto;border:3px solid var(--ink);padding:clamp(14px,2.4vw,34px);background:var(--paper);transform:rotate(-.5deg)}
+.kick{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font:400 clamp(13px,1.2vw,16px)/1.2 var(--type);text-transform:uppercase;letter-spacing:.08em;border-bottom:2px dashed var(--ink);padding-bottom:10px}
+.ransom{margin:clamp(14px,2vw,26px) 0 clamp(10px,1.4vw,18px);display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(2px,.5vw,8px);line-height:1;font-weight:400}
+.ransom span{display:inline-grid;place-items:center;min-width:.62em;padding:.02em .1em .04em;font-size:clamp(60px,14.6vw,226px);transform:rotate(var(--r)) translateY(var(--y,0));box-shadow:3px 4px 0 rgba(0,0,0,.18)}
+.ransom .a{font-family:var(--cut);background:var(--ink);color:var(--paper)}
+.ransom .b{font-family:var(--big);font-weight:900;border:.04em solid var(--ink);background:var(--paper)}
+.ransom .c{font-family:var(--type);background:var(--grey)}
+.ransom .d{font-family:'Instrument Serif',Georgia,serif;font-style:italic;background:var(--paper);border:2px solid var(--ink)}
+.ransom .e{font-family:var(--hand);background:var(--ink);color:var(--paper);font-size:clamp(50px,12vw,186px)}
+.ransom .f{font-family:var(--big);font-weight:800;background:repeating-linear-gradient(45deg,#000 0 2px,#fff 2px 6px);color:var(--paper);-webkit-text-stroke:.03em #000}
+.hgrid{display:grid;gap:clamp(16px,2.4vw,34px);align-items:start}
+.hgrid>*,.about>*,.feature>*{min-width:0}
+@media (min-width:900px){.hgrid{grid-template-columns:7fr 5fr}}
+.ht{margin:0;position:relative}
+.ht .frame{border:3px solid var(--ink);background:#000;aspect-ratio:1000/840;overflow:hidden}
+.ht img{width:100%;height:100%;object-fit:cover}
+.tape{position:absolute;width:clamp(70px,9vw,130px);height:clamp(22px,2.4vw,34px);background:rgba(215,215,210,.78);mix-blend-mode:multiply;z-index:3;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.t1{left:-18px;top:-12px;transform:rotate(-24deg)}.t2{right:-16px;top:-10px;transform:rotate(18deg)}.t3{right:12%;bottom:-14px;transform:rotate(-6deg)}
+.ht figcaption{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;text-transform:uppercase}
+.info{display:grid;gap:16px}
+.yell{font:400 clamp(26px,3vw,46px)/1.02 var(--hand);margin:0;transform:rotate(-2.5deg);position:relative;width:fit-content;max-width:100%}
+.yell svg{position:absolute;left:-2%;bottom:-.32em;width:104%;height:.4em;overflow:visible}
+.yell path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.bill{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--ink)}
+.bill li{font:400 clamp(26px,2.8vw,40px)/1 var(--cut);text-align:center;padding:10px 4px 7px;text-transform:uppercase;letter-spacing:.04em}
+.bill li+li{border-left:3px solid var(--ink)}
+.bill li:nth-child(2),.bill li:nth-child(4){background:var(--ink);color:var(--paper)}
+.lede{margin:0;font-size:clamp(17px,1.4vw,20px);max-width:36ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.stamp{display:inline-block;text-decoration:none;font:400 clamp(20px,1.9vw,26px)/1 var(--cut);text-transform:uppercase;letter-spacing:.06em;padding:11px 16px 8px;border:3px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .2s var(--ease),box-shadow .2s}
+.stamp.o{background:var(--paper);color:var(--ink)}
+.stamp:hover,.stamp:focus-visible{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--ink)}
+.stub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:clamp(14px,2vw,24px);padding-top:10px;border-top:2px dashed var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+/* sections */
+section{padding:clamp(56px,9vw,120px) var(--pad) 0;max-width:1400px;margin:0 auto}
+.sh{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:0 0 clamp(22px,3vw,40px)}
+.sh h2{margin:0;font:400 clamp(54px,9vw,132px)/.82 var(--cut);text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.08em .16em 0;transform:rotate(-1.4deg)}
+.sh .note{font:400 clamp(20px,2vw,28px)/1 var(--hand);transform:rotate(3deg)}
+.scrap{background:var(--paper);border:2px solid var(--ink);padding:clamp(16px,2.2vw,28px);position:relative;transform:rotate(var(--r,0deg))}
+.about{display:grid;gap:clamp(18px,3vw,40px);align-items:start}
+@media (min-width:900px){.about{grid-template-columns:4fr 8fr}}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--ink);font-size:15px}
+.facts li span:first-child{text-transform:uppercase;letter-spacing:.06em}
+.bio p{margin:0 0 1em;max-width:62ch}
+.bio .first{font:400 clamp(26px,2.8vw,40px)/1.12 var(--cut);text-transform:uppercase;letter-spacing:.01em}
+.bio em,.bio mark{font-style:normal;background:var(--ink);color:var(--paper);padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.show{margin:clamp(56px,9vw,120px) 0 0;position:relative}
+.show .frame{height:min(88svh,1000px);overflow:hidden;border-block:3px solid var(--ink)}
+.show img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;filter:grayscale(1) contrast(1.55) brightness(1.05)}
+.show figcaption{display:flex;justify-content:space-between;gap:12px;padding:8px var(--pad);font-size:13px;text-transform:uppercase}
+.statement{padding:clamp(48px,8vw,110px) var(--pad) 0;max-width:1400px;margin:0 auto}
+.statement p{margin:0;font:400 clamp(26px,3.6vw,56px)/1.25 var(--type);text-wrap:balance}
+.statement .w{display:inline-block;transform:rotate(var(--r))}
+.statement b{display:block;margin-top:.3em;font:400 clamp(52px,13vw,220px)/.85 var(--cut);text-transform:uppercase;background:var(--ink);color:var(--paper);padding:.06em .1em 0;width:max-content;max-width:100%;transform:rotate(-1deg)}
+@media (max-width:520px){.statement b{font-size:clamp(40px,12.4vw,90px)}}
+/* setlist lineup */
+.setlist{max-width:820px;margin:0 auto;--r:1deg}
+.setlist .head{display:flex;justify-content:space-between;font:400 clamp(22px,2.4vw,32px)/1 var(--hand);border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.setlist ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.setlist li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px dashed var(--ink);align-items:baseline}
+.setlist li::before{content:counter(s)".";font:400 clamp(22px,2.4vw,34px)/1 var(--hand)}
+.setlist .n{font:400 clamp(34px,4.6vw,66px)/1 var(--hand)}
+.setlist .r{grid-column:2;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+@media (min-width:760px){.setlist li{grid-template-columns:2.2em 1fr auto}.setlist .r{grid-column:auto}}
+/* listen */
+.feature{display:grid;gap:clamp(20px,3vw,44px);align-items:center}
+@media (min-width:860px){.feature{grid-template-columns:5fr 7fr}}
+.cover{position:relative;border:3px solid var(--ink);transform:rotate(-2deg);background:#000}
+.cover img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.35)}
+.feature h3{font:400 clamp(44px,6vw,90px)/.88 var(--cut);text-transform:uppercase;margin:4px 0 14px}
+.feature h3 span{display:block;font:400 .4em/1.2 var(--hand);text-transform:none;margin-top:.2em}
+.lbl{font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.player{margin-top:18px}
+.player button{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:12px 14px;border:3px dashed var(--ink);font:400 16px/1.2 var(--type)}
+.player button:hover{background:var(--ink);color:var(--paper)}
+.player button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.player .dot{width:36px;height:36px;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none}
+.player button:hover .dot{background:var(--paper);color:var(--ink)}
+.plat{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.plat a{display:inline-block;padding:6px 10px;border:2px solid var(--ink);text-decoration:none;font-size:14px;text-transform:uppercase}
+.plat a:hover,.plat a:focus-visible{background:var(--ink);color:var(--paper)}
+.disco{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,30px);margin:clamp(48px,7vw,90px) 0 0;padding:0;list-style:none}
+@media (min-width:700px){.disco{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.disco{grid-template-columns:repeat(6,1fr)}}
+.disco li:nth-child(3n+1){--r:-2.5deg}.disco li:nth-child(3n+2){--r:1.5deg}.disco li:nth-child(3n){--r:-.8deg}
+.disco a{display:block;text-decoration:none;background:var(--paper);border:2px solid var(--ink);padding:8px 8px 10px;transform:rotate(var(--r));transition:transform .3s var(--ease)}
+.disco a:hover,.disco a:focus-visible{transform:rotate(0) scale(1.04)}
+.disco img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.4)}
+.disco a:hover img{filter:grayscale(1) contrast(1.1)}
+.disco b{display:block;font:400 19px/1.05 var(--cut);text-transform:uppercase;margin-top:8px}
+.disco small{font-size:12px}
+/* watch */
+.vids{display:grid;gap:clamp(18px,2.4vw,30px)}
+@media (min-width:760px){.vids{grid-template-columns:1fr 1fr}}
+.vid h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font:400 clamp(24px,2.4vw,34px)/1 var(--cut);text-transform:uppercase}
+.vid h3 small{font:400 18px/1 var(--hand)}
+.yt{border:3px solid var(--ink)}
+.yt img{filter:grayscale(1) contrast(1.5);transition:filter .4s,transform .6s var(--ease)}
+.yt:hover img,.yt:focus-visible img{filter:grayscale(1) contrast(1.05);transform:scale(1.03)}
+.yt .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);background:var(--paper);color:var(--ink);font:400 24px/1 var(--cut);letter-spacing:.06em;padding:10px 16px 7px;border:3px solid var(--ink);transition:transform .25s var(--ease)}
+.yt:hover .pl,.yt:focus-visible .pl{transform:translate(-50%,-50%) rotate(0) scale(1.1)}
+.yt:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+iframe.yt{border:3px solid var(--ink)}
+.more{margin-top:22px}
+/* photos: paste-up wall */
+.grid button{border:clamp(4px,.6vw,8px) solid var(--paper);outline:2px solid var(--ink);transform:rotate(var(--r,0deg));transition:transform .3s var(--ease)}
+.grid button:nth-child(4n+1){--r:-1deg}.grid button:nth-child(4n+2){--r:.8deg}.grid button:nth-child(4n+3){--r:-.4deg}.grid button:nth-child(4n){--r:1.2deg}
+.grid button:hover,.grid button:focus-visible{transform:rotate(0) scale(1.02);z-index:2}
+.grid button:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+.grid img{filter:grayscale(1) contrast(1.45);transition:filter .5s}
+.grid button:hover img,.grid button:focus-visible img{filter:none}
+.press-note{margin-top:18px;font-size:14px}
+/* contact: tear-off tabs */
+.contact{padding:clamp(64px,10vw,140px) var(--pad) 28px;max-width:1400px;margin:0 auto}
+.contact .big{font:400 clamp(52px,10vw,150px)/.85 var(--cut);text-transform:uppercase;margin:0}
+.contact .big em{display:block;font:400 .3em/1.2 var(--hand);text-transform:none;font-style:normal}
+.contact .note{font-size:clamp(17px,1.4vw,20px);max-width:52ch;margin:18px 0 0}
+.tabs{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:3px dashed var(--ink)}
+.tabs li+li{border-left:2px dashed var(--ink)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 4px 20px;text-decoration:none;writing-mode:vertical-rl;transform-origin:50% 0;transition:transform .3s var(--ease),background .2s,color .2s;min-height:clamp(220px,26vw,320px)}
+.tabs a b{font:400 clamp(24px,3.2vw,46px)/1 var(--cut);text-transform:uppercase;letter-spacing:.04em}
+.tabs a span{font-size:clamp(13px,1.2vw,16px)}
+.tabs a:hover,.tabs a:focus-visible{transform:rotate(-4deg) translateY(6px);background:var(--ink);color:var(--paper)}
+.tabs-hint{font:400 18px/1 var(--hand);margin-top:12px;text-align:right;transform:rotate(-1deg)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:clamp(48px,7vw,90px);font-size:13px;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:16px}
+.foot img{width:80px;filter:invert(1)}
+/* ------- motion ------- */
+@media (prefers-reduced-motion:no-preference){
+  /* the copier scan: sheet prints top-down under a light bar */
+  .sheet{animation:print 1.25s steps(24,end) .1s both}
+  @keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10% 0)}}
+  .flyer{position:relative}
+  .flyer::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;pointer-events:none;z-index:5;
+    background:linear-gradient(transparent,rgba(255,255,255,.95) 45%,rgba(200,200,200,.6) 55%,transparent);mix-blend-mode:normal;animation:bar 1.25s steps(24,end) .1s both}
+  @keyframes bar{from{transform:translateY(0);opacity:1}92%{opacity:1}to{transform:translateY(var(--scan,900px));opacity:0}}
+  .ransom span{animation:slap .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.05s + var(--i)*.07s)}
+  @keyframes slap{from{opacity:0;transform:rotate(calc(var(--r) * -4)) scale(1.6)}}
+  .yell{animation:scrawl .6s var(--ease) 1.7s both}
+  @keyframes scrawl{from{opacity:0;transform:rotate(-8deg) scale(.9)}}
+  .yell path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .6s var(--ease) 2.1s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .tape{animation:tape .35s ease-out both;animation-delay:calc(1.4s + var(--i,0)*.1s)}
+  @keyframes tape{from{opacity:0;scale:1.3}}
+}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .scrap,.disco a,.cover,.sh h2{animation:paste linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+  @keyframes paste{from{transform:rotate(calc(var(--r,0deg) * 5 + 4deg)) translateY(50px);opacity:0}}
+  .grid button{animation:pin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  @keyframes pin{from{transform:rotate(calc(var(--r) * 6)) translateY(60px) scale(.94);opacity:0}}
+  .statement .w{animation:settle linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+  @keyframes settle{from{transform:rotate(calc(var(--r) * 6)) translateY(.4em);opacity:.15}}
+  .setlist li{animation:cross linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes cross{from{opacity:0;transform:translateX(-30px)}}
+  .tabs li{animation:flap linear both;animation-timeline:view();animation-range:entry 20% entry 100%}
+  .tabs li:nth-child(odd){--f:5deg}.tabs li:nth-child(even){--f:-4deg}
+  @keyframes flap{from{transform:rotate(var(--f));transform-origin:50% 0}}
+}}
+
+/* ================= epk6: yellow & red ================= */
+:focus-visible{outline-color:var(--red)}
+/* masthead */
+.mast{background:var(--ink);border-bottom:4px solid var(--yel)}
+.mast .id{background:none;padding:0;display:block;line-height:0}
+.mast .id img{height:34px;width:auto;transform:rotate(-1.5deg)}
+.mast nav a{background:var(--yel);color:var(--ink);border-color:var(--yel);font-weight:700}
+.mast nav a:hover,.mast nav a:focus-visible{background:var(--red);color:var(--yel);border-color:var(--red)}
+.mast :focus-visible{outline-color:var(--yel)}
+@media (max-width:640px){.mast .id img{height:26px}}
+/* hero sheet: dark poster panel, scoped colour inversion so every child keeps working */
+.sheet{--ink:#FFF4C2;--paper:#2A0508;background:var(--paper);color:var(--ink);border-color:var(--yel);box-shadow:10px 10px 0 var(--red)}
+.sheet .kick{color:var(--yel);border-bottom-color:var(--red)}
+.logo{margin:clamp(12px,2vw,24px) auto clamp(10px,1.4vw,18px);padding:0;display:flex;justify-content:center}
+.logo img{width:min(100%,1000px);height:auto;transform:rotate(-2deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+.sheet .ht .frame{border-color:var(--yel);background:var(--yel)}
+.sheet .ht img{mix-blend-mode:multiply}
+.sheet .tape{background:rgba(210,47,60,.8);mix-blend-mode:normal}
+.sheet .tape.t2{background:rgba(238,220,0,.82)}
+.sheet .ht figcaption{color:var(--yel)}
+.sheet .yell{color:var(--yel)}
+.sheet .yell path{stroke:var(--red)}
+.sheet .bill{border-color:var(--yel)}
+.sheet .bill li{background:var(--red);color:var(--yel)}
+.sheet .bill li:nth-child(2),.sheet .bill li:nth-child(4){background:var(--yel);color:var(--paper)}
+.sheet .bill li+li{border-left-color:var(--paper)}
+.sheet .stamp{background:var(--red);color:var(--yel);border-color:var(--yel)}
+.sheet .stamp.o{background:transparent;color:var(--yel)}
+.sheet .stamp:hover,.sheet .stamp:focus-visible{box-shadow:6px 6px 0 var(--yel)}
+.sheet .stub{border-top-color:var(--red);color:var(--yel)}
+.sheet :focus-visible{outline-color:var(--yel)}
+/* section heads, scraps */
+.sh h2{background:var(--red);color:var(--yel);box-shadow:6px 6px 0 var(--ink)}
+.sh .note{color:var(--red);font-weight:400}
+.scrap{background:#FFFBE0;border-color:var(--ink);box-shadow:5px 6px 0 var(--yel)}
+.tape{background:rgba(238,220,0,.85)}
+.facts li{border-bottom-color:var(--red)}
+.bio em,.bio mark{background:var(--red);color:var(--yel)}
+.statement b{background:var(--red);color:var(--yel);box-shadow:8px 8px 0 var(--ink)}
+.setlist li{border-bottom-color:var(--red)}
+.setlist li::before{color:var(--red)}
+.setlist .head{border-bottom-color:var(--red)}
+/* photos: warm duotone (ink on yellow), full colour on hover */
+.show .frame{background:var(--yel);border-block:4px solid var(--ink)}
+.show img{filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:multiply;transition:filter .5s}
+.show:hover img{mix-blend-mode:normal;filter:none}
+.grid button{background:var(--yel);border-color:#FFFBE0;outline-color:var(--ink)}
+.grid img{filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:multiply}
+.grid button:hover img,.grid button:focus-visible img{mix-blend-mode:normal;filter:none}
+/* covers + video thumbs keep their colour */
+.cover{border-color:var(--ink);box-shadow:8px 8px 0 var(--red);background:var(--yel)}
+.cover img,.disco img{filter:none}
+.disco a{background:#FFFBE0;border-color:var(--ink);box-shadow:3px 4px 0 var(--red)}
+.disco a:hover img{filter:none}
+.disco a:hover b{color:var(--red)}
+.yt{border-color:var(--ink);box-shadow:6px 6px 0 var(--red)}
+.yt img{filter:saturate(.9) contrast(1.05)}
+.yt:hover img,.yt:focus-visible img{filter:saturate(1.15)}
+iframe.yt{border-color:var(--ink);box-shadow:6px 6px 0 var(--red)}
+.yt .pl{background:var(--yel);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+.vid h3 small{color:var(--red)}
+.feature h3 span{color:var(--red)}
+.player button{border-color:var(--red);background:#FFFBE0}
+.player button:hover{background:var(--red);color:var(--yel)}
+.player .dot{background:var(--red);color:var(--yel)}
+.player button:hover .dot{background:var(--yel);color:var(--red)}
+.plat a{border-color:var(--ink);background:#FFFBE0}
+.plat a:hover,.plat a:focus-visible{background:var(--red);color:var(--yel);border-color:var(--red)}
+.stamp{background:var(--red);color:var(--yel);border-color:var(--ink)}
+.stamp.o{background:var(--yel);color:var(--ink)}
+.stamp:hover,.stamp:focus-visible{box-shadow:6px 6px 0 var(--ink)}
+/* contact */
+.contact{max-width:none;background:var(--yel);margin-top:clamp(56px,9vw,120px);border-top:6px solid var(--ink);box-shadow:inset 0 -12px 0 var(--red);padding-bottom:clamp(36px,5vw,64px)}
+.contact>*{max-width:1400px;margin-left:auto;margin-right:auto}
+.contact .big{color:var(--ink)}
+.contact .big em{color:var(--red)}
+.tabs{border-top-color:var(--ink)}
+.tabs li+li{border-left-color:var(--ink)}
+.tabs a:hover,.tabs a:focus-visible{background:var(--red);color:var(--yel)}
+.tabs a span{font-weight:700}
+.tabs-hint{color:var(--ink)}
+.foot{border-top-color:var(--ink)}
+.foot img{filter:invert(0);background:var(--ink);border-radius:50%}
+dialog.lb img{border-color:var(--yel)}
+.lb-x{border-color:var(--yel);color:var(--yel)}
+@media (prefers-reduced-motion:no-preference){
+  .logo img{animation:logoin .7s cubic-bezier(.3,1.5,.5,1) 1.15s both}
+  @keyframes logoin{from{opacity:0;transform:rotate(-8deg) scale(1.35)}}
+}
+/* mobile overflow guard (the tabs grid used to push the layout viewport wider than the phone) */
+.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs a{min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){.tabs a b{font-size:clamp(17px,5vw,24px)}.tabs a span{font-size:11px}}
+html{overflow-x:clip}
+@media (max-width:700px){
+  .scrap{box-shadow:3px 4px 0 var(--yel)}
+  .tape.t1{left:-6px}.tape.t2{right:-6px}
+  .sh h2{box-shadow:4px 4px 0 var(--ink)}
+  .sheet{box-shadow:6px 6px 0 var(--red)}
+}
+
+</style>
 </head>
-
 <body>
-	
-    <header>
-		<div id="logo">
-          <h1><a href="epk.html"><img src="./pictures/misc/blahsum_banner_crop.jpg" height="100"></a></h1>
-      </div>
-	 </header>
-	 
-		<!-- <nav class="container">
-			<ul class="clearfix" id="cfix">
-				<li class="icon" id="icon">
-					<a href="javascript:void(0);" onclick="myMenu()">&#9776; Menu</a>
-				</li>
-				<li>
-					<ul class="scroll" id="scroll">
-						<li><a href="#home">Home</a></li>
-						<li><a href="#about">About</a></li>
-						<li><a href="#merch">Merch</a></li>
-						<li><a href="#subscribe">Subscribe</a></li>
-						<li><a href="#music">Music</a></li>
-						<li><a href="#news">News</a></li>
-						<li><a href="#press">Press</a></li>
-						<li><a href="#videos">Videos</a></li>
-						<li><a href="#shows">Shows</a></li>
-						<li><a href="#photos">Photos</a></li>
-						<li><a href="#contact">Contact</a></li>
-					</ul>
-				</li>
-			</ul>
-		</nav> -->
-	  
-	<section id="home">
-	<hr class="horizontal" />
-	<div class="hero">
-		<div id="overlay">
-			<div class="hero-text">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <a class="id" href="#top" aria-label="Blahsum, back to top"><img src="epk-assets/epk6/blahsum-logo-yellow-red-420.webp" width="420" height="111" alt="Blahsum"></a>
+  <nav aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#listen">Listen</a></li><li><a href="#watch">Watch</a></li><li><a href="#photos">Photos</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<div class="flyer" id="top">
+ <div class="sheet">
+  <div class="kick"><span>Live!</span><span>Psychedelic rap jam band</span><span>Brooklyn, NY</span></div>
+  <h1 class="logo"><img src="epk-assets/epk6/blahsum-logo-yellow-red-1600.webp" srcset="epk-assets/epk6/blahsum-logo-yellow-red-800.webp 800w, epk-assets/epk6/blahsum-logo-yellow-red-1600.webp 1600w" sizes="(min-width:1100px) 1000px, 92vw" width="1600" height="421" alt="Blahsum — electronic press kit" fetchpriority="high" decoding="async"></h1>
+  <div class="hgrid">
+   <figure class="ht">
+    <span class="tape t1" style="--i:0" aria-hidden="true"></span><span class="tape t2" style="--i:1" aria-hidden="true"></span><span class="tape t3" style="--i:2" aria-hidden="true"></span>
+    <div class="frame"><picture><source media="(max-width:700px)" srcset="epk-assets/epk6/ph/hero-ht-640.png"><img src="epk-assets/epk6/ph/hero-ht-1000.png" width="1000" height="840" alt="The band playing on the sidewalk outside the McCarren Parkhouse, printed as a coarse halftone" fetchpriority="high" decoding="async"></picture></div>
+    <figcaption><span>Fig. 1 — Blahsum, McCarren Parkhouse 09.24.26</span><span>Photo: Avram Wolf</span></figcaption>
+   </figure>
+   <div class="info">
+    <p class="yell">No two shows the same!<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6C20 2 40 9 60 4S90 7 98 3"/></svg></p>
+    <ul class="bill" aria-label="Sound"><li>Rock</li><li>Jam</li><li>Punk</li><li>Rap</li></ul>
+    <p class="lede">Post&#8209;Americana live. Rock, jam, punk and rap, stretched further and further out. No two shows are the same.</p>
+    <div class="ctas"><a class="stamp" href="#watch">▶ Watch it now</a><a class="stamp o" href="#listen">Listen</a><a class="stamp o" href="#contact">Booking</a></div>
+   </div>
+  </div>
+  <div class="stub"><span>Six piece</span><span>East coast venues</span><span>Latest record: Connecticut</span></div>
+ </div>
+</div>
 
-				<h2>Post-Americana Live</h2>
-				
-				<div class="pagesbar-music">
-					<ul class="pages-music">
-						<li><a href="epk.html#videos">Watch It Now</a></li>
-					</ul>	
-				</div>			
-			 
-				<!-- <div id="go-btm"><a href="#about" class="go-btm">&#9660;</a></div> -->
-			</div>
-		</div>
-	</div>
+<section id="about" aria-labelledby="about-h">
+ <div class="sh"><h2 id="about-h">About</h2><span class="note">read this!</span></div>
+ <div class="about">
+  <div class="scrap" style="--r:-1.5deg"><span class="tape t1" aria-hidden="true"></span><ul class="facts"><li><span>Based in</span><span>Brooklyn, NY</span></li>
+<li><span>Sound</span><span>Rock · Jam · Punk · Rap</span></li>
+<li><span>Live</span><span>East coast venues</span></li>
+<li><span>Members</span><span>Six</span></li>
+<li><span>Latest record</span><span>Connecticut</span></li></ul></div>
+  <div class="scrap bio" style="--r:.6deg"><span class="tape t2" aria-hidden="true"></span>
+   <p class="first">Blahsum is a <em>psychedelic rap jam band</em> based out of Brooklyn, NY.</p><p>In the early days it was just frontman Garbo, writing lyrics and cutting together beats in his Chinatown home studio. He began to develop a following from a series of releases called the <mark>Moon Tapes</mark> — new collections of songs that debuted every full moon.</p><p>Over the years the live band has taken on a life of its own, stretching the songs further and further out with freewheeling arrangements and a <mark>no-two-shows-are-the-same</mark> ethos of exploration and improvisation. The group has expanded to include Garbo’s brother Zach M on the drums, Zach Schepis on lead guitar &amp; harmonica, Nate McManus on rhythm guitar &amp; trumpet, Alex Torke on the bass, and Dan Erbland on the saxophone.</p><p>Blahsum continues to showcase their unique blend of rock, jam, punk, and rap at venues along the east coast.</p>
+  </div>
+ </div>
+</section>
 
-	</section>
-			
-	<div class="site_content_index">
-        
-		<div id="content">
-		<div class="anchor-box">	
-		<hr class="horizontal" />
-		<section id="about">
-		<h3 class="anchor">About</h3>
-		</section>
-		<hr class="horizontal" />
-		</div>
-		
-			<ul class="social_media_music">
-			<li><a href="https://www.facebook.com/blahsumx/">
-			<img src="pictures/icons/facebook.png" alt="Facebook" /></a></li>
+<figure class="show"><div class="frame"><picture><source type="image/avif" srcset="epk-assets/shared/img/show-coffee-icecream-640.avif 640w, epk-assets/shared/img/show-coffee-icecream-1080.avif 1080w, epk-assets/shared/img/show-coffee-icecream-1600.avif 1600w, epk-assets/shared/img/show-coffee-icecream-2400.avif 2400w" sizes="100vw"><img src="epk-assets/shared/img/show-coffee-icecream-1080.webp" srcset="epk-assets/shared/img/show-coffee-icecream-640.webp 640w, epk-assets/shared/img/show-coffee-icecream-1080.webp 1080w, epk-assets/shared/img/show-coffee-icecream-1600.webp 1600w, epk-assets/shared/img/show-coffee-icecream-2400.webp 2400w" sizes="100vw" width="2400" height="2400" alt="Black-and-white live photo: Blahsum playing outdoors in front of a brick building with arched windows reading “Blahsum and Boojum”, “Coffee” and “Ice Cream”; the singer leans into the mic mid-verse" loading="lazy" decoding="async"></picture></div><figcaption><span>Live, outdoors under the “Blahsum and Boojum” window</span><span>Photo: Avram Wolf</span></figcaption></figure>
 
-			<li><a href="https://www.instagram.com/blahsum/">
-			<img src="pictures/icons/instagram.png" alt="Instagram" /></a></li>
-			
-			<li><a href="https://www.youtube.com/@BlahSumX">
-			<img src="pictures/icons/youtube.png" alt="YouTube" /></a></li>
-			
-			<li><a href="https://twitter.com/BLAHSUM">
-			<img src="pictures/icons/twitter.png" alt="Twitter" /></a></li>
+<div class="statement"><p><span class="w" style="--r:-0.8deg">Drawing</span> <span class="w" style="--r:-1.5deg">upon</span> <span class="w" style="--r:0.7deg">American</span> <span class="w" style="--r:-1.9deg">musical</span> <span class="w" style="--r:0.2deg">and</span> <span class="w" style="--r:-0.6deg">cultural</span> <span class="w" style="--r:-1.9deg">myths</span> <span class="w" style="--r:0.0deg">through</span> <span class="w" style="--r:-2.0deg">a</span> <span class="w" style="--r:-0.3deg">distorted</span> <span class="w" style="--r:-1.9deg">lens,</span> <span class="w" style="--r:-1.8deg">together</span> <span class="w" style="--r:-0.3deg">they</span> <span class="w" style="--r:1.4deg">alchemize</span> <span class="w" style="--r:-1.7deg">a</span> <span class="w" style="--r:-1.2deg">new</span> <span class="w" style="--r:0.6deg">sound:</span> <b>Post&#8209;Americana</b></p></div>
 
-			</ul>
-			
-			<p>Blahsum is a psychedelic rap jam band based out of Brooklyn, NY. In the early days it was just frontman Garbo, writing lyrics and cutting together beats in his Chinatown home studio. He began to develop a following from a series of releases called the Moon Tapes — new collections of songs that debuted every full moon. Over the years the live band has taken on a life of its own, stretching the songs further and further out with freewheeling arrangements and a no-two-shows-are-the-same ethos of exploration and improvisation. The group has expanded to include Garbo’s brother Zach M on the drums, Zach Schepis on lead guitar & harmonica, Nate McManus on rhythm guitar & trumpet, Alex Torke on the bass, and Dan Erbland on the saxophone. Blahsum continues to showcase their unique blend of rock, jam, punk, and rap at venues along the east coast. 
-				Drawing upon American musical and cultural myths through a distorted lens, together they alchemize a new sound: <span class="postAmericana">Post-Americana</span>
-			</p>
-			
-			<!-- <div class="pagesbar">
-				<ul class="pages">
-					<li><a href="javascript:void(0);" onclick="hideText()">Read Bio</a></li>
-					<li class="hide" id="about-text">
-						<p>Nunc sagittis mauris nec orci sagittis, vitae dictum libero pellentesque. Proin lorem nisi, tristique at massa id, 
-						   mattis condimentum lectus. Proin viverra magna ut suscipit congue. Integer posuere enim dui, vel ullamcorper ligula euismod in. 
-						   Aenean vulputate imperdiet bibendum. Sed non erat eu ipsum convallis maximus. Sed ipsum arcu, viverra vel ipsum egestas, 
-						   venenatis aliquet nisi. 
-						</p>
-						
-						<div id="read-bio">
-						<p>Fusce commodo malesuada ipsum non volutpat. Nulla quis ullamcorper leo, nec tristique lorem. In dapibus hendrerit molestie. 
-						   Sed dictum dictum vehicula. Quisque a elit justo. Morbi id nisl sed dui dignissim semper et et tellus. 
-						   In egestas a urna sit amet elementum.
-						</p>
-						</div>
-					</li>
-				</ul>	
-			</div> -->
-			
-		<!-- MERCH SECTION-->
-			
-		<!-- <div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="merch">
-			<h3 class="anchor">Merch</h3>
-			</section>
-			<hr class="horizontal" />
-		</div>
+<section aria-labelledby="lineup-h">
+ <div class="sh"><h2 id="lineup-h">Lineup</h2><span class="note">six piece</span></div>
+ <div class="scrap setlist"><div class="head"><span>Tonight:</span><span>Blahsum</span></div><ol><li><span class="n">Garbo</span><span class="r">frontman — lyrics &amp; beats</span></li>
+<li><span class="n">Zach M</span><span class="r">drums</span></li>
+<li><span class="n">Zach Schepis</span><span class="r">lead guitar &amp; harmonica</span></li>
+<li><span class="n">Nate McManus</span><span class="r">rhythm guitar &amp; trumpet</span></li>
+<li><span class="n">Alex Torke</span><span class="r">bass</span></li>
+<li><span class="n">Dan Erbland</span><span class="r">saxophone</span></li></ol></div>
+</section>
 
-		<ul class="grid">
-			<li class="grid_item span j"><a href="epk.html" class="grid_link"><div class="tile">New Lgog Designs</div></a></li>
-			<li class="grid_item span k"><a href="epk.html" class="grid_link"><div class="tile">All T-Shirts 20% Off</div></a></li>
-			<li class="grid_item span l"><a href="epk.html" class="grid_link"><div class="tile">Women's Apparel</div></a></li>
-		</ul> -->
-<!-- 
-		<div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="subscribe">
-			<h3 class="anchor">Subscribe</h3>
-			</section>
-			<hr class="horizontal" />
-		</div>
-		
-			<form id="email-form">
-					<div class="form_settings">
-					<h2>Join the Blahsum Army</h2>
-					<p>Get the latest news and tour dates</p>
-						<div class="field">
-							<input type="email" name="email" placeholder="jane.doe@gmail.com" required />
-						</div>
-							
-						<div id="myBtn">
-							<div class="field">
-								<input type="button" value="submit" class="submit"/>
-							</div>
-						</div>					
-					</div>
-			</form>
-			
-			<div id="myModal" class="modal">
+<section id="listen" aria-labelledby="listen-h">
+ <div class="sh"><h2 id="listen-h">Listen</h2><span class="note">turn it up</span></div>
+ <div class="feature">
+  <div class="cover"><span class="tape t1" aria-hidden="true"></span><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-connecticut-320.avif 320w, epk-assets/shared/img/cover-connecticut-640.avif 640w" sizes="(min-width:860px) 38vw, 100vw"><img src="epk-assets/shared/img/cover-connecticut-640.webp" srcset="epk-assets/shared/img/cover-connecticut-320.webp 320w, epk-assets/shared/img/cover-connecticut-640.webp 640w" sizes="(min-width:860px) 38vw, 100vw" width="640" height="640" alt="Connecticut cover art: glittery stickers (a smiley, an alien, a rainbow, a pink bunny) on black, with the Blahsum oval logo" loading="lazy" decoding="async"></picture></div>
+  <div>
+   <span class="lbl">Featured live record · 2026</span>
+   <h3>Connecticut<span>Blahsum</span></h3>
+   <p class="lede" style="margin:0 0 16px">Five songs recorded live in New Haven, CT on 5/23/26.</p>
+   <a class="stamp" href="https://open.spotify.com/album/3KsbT88HIQUDmBzEyXKu6v">Stream</a>
+   <div class="player"><button type="button" data-spotify="album/3KsbT88HIQUDmBzEyXKu6v" data-title="Connecticut on Spotify"><span class="dot" aria-hidden="true">▶</span>Play it right here (loads Spotify player)</button></div>
+   <ul class="plat" aria-label="Streaming platforms"><li><a href="https://open.spotify.com/artist/54aU8y6dR6lasY9bIaT6mt">Spotify</a></li>
+        <li><a href="https://music.apple.com/us/artist/blahsum/945248239">Apple Music</a></li>
+        <li><a href="https://music.youtube.com/channel/UCBS0frV3vTZVUphamRgtBUw">YouTube Music</a></li>
+        <li><a href="https://music.amazon.com/artists/B00R784AQ8/blahsum">Amazon Music</a></li>
+        <li><a href="https://soundcloud.com/blahsumx">SoundCloud</a></li></ul>
+  </div>
+ </div>
+ <h3 class="vh">More releases</h3>
+ <ul class="disco"><li><a href="https://open.spotify.com/album/1vAqEorwgbSs23o474bNRz"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-post-americana-i-320.avif 320w, epk-assets/shared/img/cover-post-americana-i-640.avif 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-post-americana-i-640.webp" srcset="epk-assets/shared/img/cover-post-americana-i-320.webp 320w, epk-assets/shared/img/cover-post-americana-i-640.webp 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="640" height="640" alt="Post Americana I cover art" loading="lazy" decoding="async"></picture><b>Post Americana I</b><small>Spotify ↗</small></a></li>
+<li><a href="https://open.spotify.com/album/6sYIslpiLou3e4Qtt9bMFq"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-mother-of-all-320.avif 320w, epk-assets/shared/img/cover-mother-of-all-640.avif 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-mother-of-all-640.webp" srcset="epk-assets/shared/img/cover-mother-of-all-320.webp 320w, epk-assets/shared/img/cover-mother-of-all-640.webp 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="640" height="640" alt="Mother Of All cover art" loading="lazy" decoding="async"></picture><b>Mother Of All</b><small>Spotify ↗</small></a></li>
+<li><a href="https://open.spotify.com/album/3EoNhztZ2iFyk0OOickNTt"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-ring-on-your-bell-320.avif 320w, epk-assets/shared/img/cover-ring-on-your-bell-640.avif 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-ring-on-your-bell-640.webp" srcset="epk-assets/shared/img/cover-ring-on-your-bell-320.webp 320w, epk-assets/shared/img/cover-ring-on-your-bell-640.webp 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="640" height="640" alt="Ring On Your Bell cover art" loading="lazy" decoding="async"></picture><b>Ring On Your Bell</b><small>Spotify ↗</small></a></li>
+<li><a href="https://open.spotify.com/track/0sxFIsgWFKxudaFd5MnWtt"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-please-dont-dance-320.avif 320w, epk-assets/shared/img/cover-please-dont-dance-640.avif 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-please-dont-dance-640.webp" srcset="epk-assets/shared/img/cover-please-dont-dance-320.webp 320w, epk-assets/shared/img/cover-please-dont-dance-640.webp 640w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="640" height="640" alt="Please Don&#39;t Dance cover art" loading="lazy" decoding="async"></picture><b>Please Don’t Dance</b><small>Spotify ↗</small></a></li>
+<li><a href="https://open.spotify.com/artist/54aU8y6dR6lasY9bIaT6mt"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-alive-in-america-320.avif 320w, epk-assets/shared/img/cover-alive-in-america-500.avif 500w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-alive-in-america-500.webp" srcset="epk-assets/shared/img/cover-alive-in-america-320.webp 320w, epk-assets/shared/img/cover-alive-in-america-500.webp 500w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="500" height="500" alt="Alive In America cover art" loading="lazy" decoding="async"></picture><b>Alive In America</b><small>Spotify ↗</small></a></li>
+<li><a href="https://open.spotify.com/artist/54aU8y6dR6lasY9bIaT6mt"><picture><source type="image/avif" srcset="epk-assets/shared/img/cover-magical-misery-tour-320.avif 320w, epk-assets/shared/img/cover-magical-misery-tour-500.avif 500w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw"><img src="epk-assets/shared/img/cover-magical-misery-tour-500.webp" srcset="epk-assets/shared/img/cover-magical-misery-tour-320.webp 320w, epk-assets/shared/img/cover-magical-misery-tour-500.webp 500w" sizes="(min-width:1100px) 15vw, (min-width:700px) 30vw, 46vw" width="500" height="500" alt="Magical Misery Tour cover art" loading="lazy" decoding="async"></picture><b>Magical Misery Tour</b><small>Spotify ↗</small></a></li></ul>
+</section>
 
-			<div class="modal-content">
-			<span class="close">&times;</span>
-				<div class="center">
-				<p>Thanks for joining our mailing list!</p>
-				<p><a href="https://docs.google.com/spreadsheets/d/1lqfvMxZgZgZkYTMEHQfcmEHSunweDe9XukE-aVWE2PY/edit?usp=sharing" target="blank" >Click here</a> to view the email address you entered.</p>
-				</div>
-			</div>
+<section id="watch" aria-labelledby="watch-h">
+ <div class="sh"><h2 id="watch-h">Watch</h2><span class="note">live + videos</span></div>
+ <div class="vids"><div class="vid"><h3>Big River (live in Brooklyn) <small>#1</small></h3><button class="yt" type="button" data-yt="y0oln-dlDiw" data-title="Big River (live in Brooklyn)"><img src="https://i.ytimg.com/vi/y0oln-dlDiw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: Big River (live in Brooklyn)</span></button></div>
+<div class="vid"><h3>Mother Of All Wastes Of Time <small>#2</small></h3><button class="yt" type="button" data-yt="jdBZ1pEbJaY" data-title="Mother Of All Wastes Of Time"><img src="https://i.ytimg.com/vi/jdBZ1pEbJaY/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: Mother Of All Wastes Of Time</span></button></div>
+<div class="vid"><h3>Uncle Gabe’s Band <small>#3</small></h3><button class="yt" type="button" data-yt="bQXSdhBLWg8" data-title="Uncle Gabe's Band"><img src="https://i.ytimg.com/vi/bQXSdhBLWg8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: Uncle Gabe’s Band</span></button></div>
+<div class="vid"><h3>Way Too Long <small>#4</small></h3><button class="yt" type="button" data-yt="-ZTp4umFVtc" data-title="Way Too Long"><img src="https://i.ytimg.com/vi/-ZTp4umFVtc/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: Way Too Long</span></button></div>
+<div class="vid"><h3>West LA Fade Away <small>#5</small></h3><button class="yt" type="button" data-yt="4PDDvqUrdH0" data-title="West LA Fade Away"><img src="https://i.ytimg.com/vi/4PDDvqUrdH0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: West LA Fade Away</span></button></div>
+<div class="vid"><h3>Blahsum Is <small>#6</small></h3><button class="yt" type="button" data-yt="7TtFuV5DTn0" data-title="Blahsum Is"><img src="https://i.ytimg.com/vi/7TtFuV5DTn0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class=pl aria-hidden=true>▶ PLAY</span><span class="vh">Play video: Blahsum Is</span></button></div></div>
+ <p class="more"><a class="stamp o" href="https://www.youtube.com/@BlahSumX">More on YouTube ↗</a></p>
+</section>
 
-			</div>
-		
-			<div id="myError" class="modal">
+<section id="photos" aria-labelledby="photos-h">
+ <div class="sh"><h2 id="photos-h">Photos</h2><span class="note">tap to enlarge · press-ready</span></div>
+ <div class="grid"><button type="button" class="p1 w3 h2 wide" data-full="epk-assets/epk6/ph/parkhouse-4875-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4875-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4875-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4875-480.webp 480w, epk-assets/epk6/ph/parkhouse-4875-960.webp 960w, epk-assets/epk6/ph/parkhouse-4875-1600.webp 1600w" sizes="(min-width:900px) 48vw, 100vw" width="960" height="720" alt="The band playing on the sidewalk outside the Parkhouse" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p2 w2 h3 tall" data-full="epk-assets/epk6/ph/parkhouse-4832-960.webp" data-orig="epk-assets/epk6/ph/parkhouse-4832-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4832-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4832-480.webp 480w, epk-assets/epk6/ph/parkhouse-4832-960.webp 960w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="960" alt="Singer in a cap and denim jacket pointing at the crowd mid-verse" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p3 w1 h1" data-full="epk-assets/epk6/ph/mccarren-3146-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-3146-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-3146-960.webp" srcset="epk-assets/epk6/ph/mccarren-3146-480.webp 480w, epk-assets/epk6/ph/mccarren-3146-960.webp 960w, epk-assets/epk6/ph/mccarren-3146-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="640" alt="Saxophonist playing under blue stage light" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p4 w1 h1" data-full="epk-assets/epk6/ph/parkhouse-4908-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4908-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4908-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4908-480.webp 480w, epk-assets/epk6/ph/parkhouse-4908-960.webp 960w, epk-assets/epk6/ph/parkhouse-4908-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="640" alt="The band playing in a row, guitars and horns, outside the Parkhouse" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p5 w3 h2 wide" data-full="epk-assets/epk6/ph/mccarren-2997-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-2997-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-2997-960.webp" srcset="epk-assets/epk6/ph/mccarren-2997-480.webp 480w, epk-assets/epk6/ph/mccarren-2997-960.webp 960w, epk-assets/epk6/ph/mccarren-2997-1600.webp 1600w" sizes="(min-width:900px) 48vw, 100vw" width="960" height="640" alt="Singer reaching up beside a guitarist in a floral shirt, on a stage lit pink and blue" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p6 w2 h2" data-full="epk-assets/epk6/ph/parkhouse-4841-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4841-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4841-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4841-480.webp 480w, epk-assets/epk6/ph/parkhouse-4841-960.webp 960w, epk-assets/epk6/ph/parkhouse-4841-1600.webp 1600w" sizes="(min-width:900px) 32vw, 100vw" width="960" height="960" alt="Guitarist in a leather jacket at the mic, the band behind him" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p7 w1 h2 tall" data-full="epk-assets/epk6/ph/parkhouse-4898-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4898-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4898-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4898-480.webp 480w, epk-assets/epk6/ph/parkhouse-4898-960.webp 960w, epk-assets/epk6/ph/parkhouse-4898-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="960" alt="Guitarist in a leather jacket at the mic in front of the Coffee window" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p8 w3 h2 wide" data-full="epk-assets/epk6/ph/mccarren-3086-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-3086-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-3086-960.webp" srcset="epk-assets/epk6/ph/mccarren-3086-480.webp 480w, epk-assets/epk6/ph/mccarren-3086-960.webp 960w, epk-assets/epk6/ph/mccarren-3086-1600.webp 1600w" sizes="(min-width:900px) 48vw, 100vw" width="960" height="640" alt="The band on a patio stage with a crowd in front, lit blue and gold" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p9 w2 h2" data-full="epk-assets/epk6/ph/parkhouse-4838-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4838-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4838-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4838-480.webp 480w, epk-assets/epk6/ph/parkhouse-4838-960.webp 960w, epk-assets/epk6/ph/parkhouse-4838-1600.webp 1600w" sizes="(min-width:900px) 16vw, 50vw" width="960" height="720" alt="Singer at the mic on the street with people watching behind him" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p10 w1 h2" data-full="epk-assets/epk6/ph/parkhouse-4885-1600.webp" data-orig="epk-assets/epk6/ph/parkhouse-4885-full.jpg" data-cap="09.24.26 · McCarren Parkhouse"><picture><img src="epk-assets/epk6/ph/parkhouse-4885-960.webp" srcset="epk-assets/epk6/ph/parkhouse-4885-480.webp 480w, epk-assets/epk6/ph/parkhouse-4885-960.webp 960w, epk-assets/epk6/ph/parkhouse-4885-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="960" alt="Singer with an arm raised, a guitarist and a bassist beside him, outside the Parkhouse" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p11 w2 h2" data-full="epk-assets/epk6/ph/mccarren-3155-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-3155-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-3155-960.webp" srcset="epk-assets/epk6/ph/mccarren-3155-480.webp 480w, epk-assets/epk6/ph/mccarren-3155-960.webp 960w, epk-assets/epk6/ph/mccarren-3155-1600.webp 1600w" sizes="(min-width:900px) 32vw, 50vw" width="960" height="640" alt="Singer in a green shirt with his arm raised under blue lights" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p12 w2 h2" data-full="epk-assets/epk6/ph/mccarren-3147-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-3147-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-3147-960.webp" srcset="epk-assets/epk6/ph/mccarren-3147-480.webp 480w, epk-assets/epk6/ph/mccarren-3147-960.webp 960w, epk-assets/epk6/ph/mccarren-3147-1600.webp 1600w" sizes="(min-width:900px) 48vw, 100vw" width="960" height="640" alt="Singer in a cap mid-song under string lights" loading="lazy" decoding="async"></picture></button>
+    <button type="button" class="p13 w2 h2" data-full="epk-assets/epk6/ph/mccarren-3177-1600.webp" data-orig="epk-assets/epk6/ph/mccarren-3177-full.jpg" data-cap="08.04.26 · McCarren Park"><picture><img src="epk-assets/epk6/ph/mccarren-3177-960.webp" srcset="epk-assets/epk6/ph/mccarren-3177-480.webp 480w, epk-assets/epk6/ph/mccarren-3177-960.webp 960w, epk-assets/epk6/ph/mccarren-3177-1600.webp 1600w" sizes="(min-width:900px) 48vw, 100vw" width="960" height="640" alt="Two musicians playing bass and guitar under blue light" loading="lazy" decoding="async"></picture></button></div>
+ <p class="press-note">Every photo opens in full colour with a link to the full-resolution original for press use.</p>
+</section>
+</main>
 
-				<div class="modal-content">
-				<span class="close_error">&times;</span>
-					<div class="center">
-					<p>Invalid email address. Please try again.</p>
-					</div>
-				</div>
-
-			</div>		 -->
-			
-		<div class="anchor-box">
-		<hr class="horizontal" >
-		<section id="music">
-		<h3 class="anchor">Music</h3>
-		</section>
-		<hr class="horizontal" >
-		</div>
-
-			<div class="music-hero">
-					<div id="music-overlay">
-						<div class="hero-text">
-
-				<h2>Live at Rockaway Beach</h2>
-				<div class="pagesbar-music">
-					<ul class="pages-music">
-						<li><a href="https://open.spotify.com/album/2tPVzNhSrSD9UI7L6cBmHL?si=ZHlclCVFRJKKAIIaT7Bg-w">Stream</a></li>
-					</ul>	
-				</div>
-
-
-				<ul class="social_media_music">
-				
-				<li><a href="https://music.apple.com/us/artist/blahsum/945248239">
-				<img src="pictures/icons/itunes.png" alt="iTunes" /></a></li>
-				
-				<li><a href="https://open.spotify.com/artist/54aU8y6dR6lasY9bIaT6mt">
-				<img src="pictures/icons/spotify.png" alt="Spotify" /></a></li>
-				
-				<li><a href="https://music.youtube.com/channel/UCBS0frV3vTZVUphamRgtBUw">
-				<img src="pictures/icons/play.png" alt="Google Play" /></a></li>
-
-				<li><a href="https://music.amazon.com/artists/B00R784AQ8/blahsum">
-				<img src="pictures/icons/amazon.png" alt="Amazon" /></a></li>
-
-				</ul>
-				
-					</div>
-				</div>
-			</div>
-		
-			<div id="audio-players"></div>
-
-		<!-- BLOG NEWS SECTION-->
-		
-		<!-- <div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="news">
-			<h3 class="anchor">News</h3>
-			</section>
-			<hr class="horizontal" />
-		</div>
-
-			<ul class="grid">
-				<li class="grid_item span g"><a href="blog_video.html" class="grid_link"><div class="tile">New Music Video</div></a></li>
-				<li class="grid_item span h"><a href="blog_tour.html" class="grid_link"><div class="tile">Tour Dates Announced</div></a></li>
-				<li class="grid_item span i"><a href="blog_studio.html" class="grid_link"><div class="tile">In the Studio</div></a></li>
-			</ul> -->
-			
-		<!-- PRESS SECTION-->
-		<!-- <div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="press">
-			<h3 class="anchor">Press</h3>
-			</section>
-			<hr class="horizontal" />
-		</div>
-				<table>
-					<tr>
-						<td>"Fusce commodo malesuada ipsum non volutpat. Nulla quis ullamcorper leo, nec tristique lorem."</td>
-					</tr>
-					<tr>
-						<td><b>A&M Press</b></td>
-					</tr>  
-					<tr>
-						<td>"Nulla quis ullamcorper leo, nec tristique lorem."</td>
-					</tr>
-					<tr>
-						<td><b>Kstudio Productions</b></td>
-					</tr>  
-					<tr>
-						<td>"Fusce commodo malesuada ipsum non volutpat, nulla quis ullamcorper."</td>
-					</tr>
-					<tr>
-						<td><b>The Courant News</b></td>
-					</tr>
-					<tr>
-						<td>"Nulla quis ullamcorper leo, nec tristique lorem. Nulla quis ullamcorper leo."</td>
-					</tr>
-					<tr>
-						<td><b>Jane Doe - Singer / Songwriter</b></td>
-					</tr>
-				</table> -->
-		
-		
-			<div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="videos">
-			<h3 class="anchor">Videos</h3>
-			</section>
-			<hr class="horizontal" />
-			</div>
-			
-				<div class="flexbox-video">
-					<div class="video">
-						<h4 class="center">Uncle Gabe's Band</h4>
-						<div class="youtube-player" data-id="bQXSdhBLWg8"></div>
-					</div>
-
-					<div class="video">
-						<h4 class="center">Way Too Long</h4>
-						<div class="youtube-player" data-id="-ZTp4umFVtc"></div>
-					</div>
-
-					<div class="video">
-						<h4 class="center">West LA Fade Away</h4>
-						<div class="youtube-player" data-id="4PDDvqUrdH0"></div>
-					</div>
-				
-					<div class="video">
-						<h4 class="center">Blahsum Is</h4>
-						<div class="youtube-player" data-id="7TtFuV5DTn0"></div>
-					</div>
-				</div>
-				
-		<!-- SHOWS SECTION-->
-			
-			<!-- <div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="shows">
-			<h3 class="anchor">Shows</h3>
-			</section>
-			<hr class="horizontal" />
-			</div>
-			
-			<div class="flexbox-shows">
-
-				<div class="shows-text">
-						<div class="center"><h4>New York Theatre</h4></div>
-						<div class="center"><p>Albany, NY</p></div>
-						<div class="center"><p>April 15th | 8 - 10 PM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-
-				<div class="shows-text">
-						<div class="center"><h4>California Music Hall</h4></div>
-						<div class="center"><p>Sacramento, CA</p></div>
-						<div class="center"><p>April 18th | 4 - 5 PM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-				
-				<div class="shows-text">
-						<div class="center"><h4>St. Louis Stadium</h4></div>
-						<div class="center"><p>St. Louis, MO</p></div>
-						<div class="center"><p>May 3rd | 8 - 12 PM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-				
-				<div class="shows-text">
-						<div class="center"><h4>Hartford Fair</h4></div>
-						<div class="center"><p>Hartford, CT</p></div>
-						<div class="center"><p>May 6th | 2 - 3 PM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-
-				<div class="shows-text">
-						<div class="center"><h4>Boston Park</h4></div>
-						<div class="center"><p>Boston, MA</p></div>
-						<div class="center"><p>May 27th | 10 - 2 PM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-				
-				<div class="shows-text">
-						<div class="center"><h4>Nashville Center</h4></div>
-						<div class="center"><p>Nasville, TN</p></div>
-						<div class="center"><p>April 19th | 10 - 11:30 AM</p></div>
-				
-				<div class="pagesbar">
-					<ul class="pages">
-						<li><a href="epk.html">Buy Tickets</a></li>
-					</ul>	
-				</div>
-				</div>
-				
-			</div> -->
-
-
-			<div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="photos">
-			<h3 class="anchor">Photos</h3>
-			</section>
-			<hr class="horizontal" />
-			</div>
-				
-			<ul class="grid">
-			    <li class="grid_item span a"><a href="pictures/gallery/hero-img.jpeg" class="grid_link" data-lightbox="pics" data-title="Light show"></a></li>
-				<li class="grid_item span i"><a href="pictures/gallery/BlahsumFestPhoto2.jpeg" class="grid_link" data-lightbox="pics" data-title="Press"></a></li>
-				<li class="grid_item span c"><a href="pictures/gallery/BlahsumFestPhoto3.jpeg" class="grid_link" data-lightbox="pics" data-title="Singing"></a></li>
-				<li class="grid_item span f"><a href="pictures/gallery/BlahsumFestPhoto1.jpeg" class="grid_link" data-lightbox="pics" data-title="Concert in CA"></a></li>
-				<li class="grid_item span b"><a href="pictures/gallery/BlahsumWonderville-22.jpg" class="grid_link" data-lightbox="pics" data-title="Playing synth"></a></li>
-				<li class="grid_item span d"><a href="pictures/gallery/BlahsumSultan04.jpg" class="grid_link" data-lightbox="pics" data-title="Playing guitar"></a></li>
-				<li class="grid_item span e"><a href="pictures/gallery/BlahsumSultan02.jpg" class="grid_link" data-lightbox="pics" data-title="Playing bass"></a></li>
-				<li class="grid_item span g"><a href="pictures/gallery/BlahsumFinals-20.jpg" class="grid_link" data-lightbox="pics" data-title="Press"></a></li>
-				<li class="grid_item span h"><a href="pictures/gallery/BlahsumTeaFactory01.jpg" class="grid_link" data-lightbox="pics" data-title="Press"></a></li>
-			</ul>
-		
-
-		<!-- CONTACT FORM SECTION-->
-		<!-- <div class="anchor-box">
-			<hr class="horizontal" />
-			<section id="contact">
-			<h3 class="anchor">Contact</h3>
-			</section>
-			<hr class="horizontal" />
-		</div>
-		 -->
-		<!-- <form id="contacts" name="htmlform" method="post" action="form.php">
-          <div class="form_settings">
-            <input class="name" type="text" name="name" placeholder="Name" required />
-            <input class="email" type="email" name="email" placeholder="Email" required />
-			<input class="subject" type="text" name="subject" placeholder="Subject" required />
-            <textarea class="message" rows="4" cols="50" name="message" placeholder="Message" required></textarea>
-			<div>
-            <input class="submit" type="submit" name="contact_submitted" value="submit" />
-			</div>
-          </div>
-        </form> -->
-
-
-	</div>
-	</div>
-
-	<footer>
-		<ul id="social_media">
-			<li><a href="https://www.facebook.com/blahsumx/">
-			<img src="pictures/icons/facebook.png" alt="Facebook" /></a></li>
-
-			<li><a href="https://www.instagram.com/blahsum/">
-			<img src="pictures/icons/instagram.png" alt="Instagram" /></a></li>
-			
-			<li><a href="https://www.youtube.com/@BlahSumX">
-			<img src="pictures/icons/youtube.png" alt="YouTube" /></a></li>
-			
-			<li><a href="https://twitter.com/BLAHSUM">
-			<img src="pictures/icons/twitter.png" alt="Twitter" /></a></li>
-			
-			<li><a href="https://music.apple.com/us/artist/blahsum/945248239">
-			<img src="pictures/icons/itunes.png" alt="iTunes" /></a></li>
-			
-			<li><a href="https://open.spotify.com/artist/54aU8y6dR6lasY9bIaT6mt">
-			<img src="pictures/icons/spotify.png" alt="Spotify" /></a></li>
-
-			<li><a href="https://music.amazon.com/artists/B00R784AQ8/blahsum">
-			<img src="pictures/icons/amazon.png" alt="Amazon" /></a></li>
-						
-			<li><a href="https://music.youtube.com/channel/UCBS0frV3vTZVUphamRgtBUw">
-			<img src="pictures/icons/play.png" alt="Google Play" /></a></li>
-			
-			<!-- <li><a href="epk.html">
-			<img src="pictures/icons/shop.png" alt="Store" /></a></li>
-			
-			<li><a href="epk.html#mail">
-			<img src="pictures/icons/mail.png" alt="Subscribe" /></a></li> -->
-		</ul>
-			
-		<ul id="btmtext">
-		  <li><h6><a href="terms.html">Copyright &copy; 2001-3030  BLAHSUM . All Rights Reserved.</a></h6></li>
-		  <!-- <li><h6><a href="web.html">Website Credits</a></h6></li> -->
-		</ul>
-	</footer>
-	
-	<script src="js/mailingList.js"></script>
-	<script src="js/contact.js"></script>
-	<script src="js/jquery.serialize-object.js"></script>
-	<script src="js/modal.js"></script>
-	<script src="js/fixedNavMenu.js"></script>
-	<script src="js/scroll.js"></script>
-	<script src="js/musPlayer.js"></script>	
-	<script src="js/vid.js"></script>
-	<script src="js/lightbox.js"></script>
-	<link rel="stylesheet" href="css/lightbox.css" type="text/css" title="style">
+<footer id="contact" class="contact" aria-labelledby="contact-h">
+ <h2 class="big" id="contact-h">Contact<em>booking, press &amp; everything else</em></h2>
+ <p class="note">The fastest way to reach Blahsum for booking and press is a direct message on Instagram or Facebook.</p>
+ <ul class="tabs"><li><a href="https://www.instagram.com/blahsum/"><b>Instagram</b><span>@blahsum</span></a></li>
+<li><a href="https://www.facebook.com/blahsumx/"><b>Facebook</b><span>/blahsumx</span></a></li>
+<li><a href="https://www.youtube.com/@BlahSumX"><b>YouTube</b><span>@BlahSumX</span></a></li>
+<li><a href="https://twitter.com/BLAHSUM"><b>X / Twitter</b><span>@BLAHSUM</span></a></li>
+<li><a href="https://www.bandsintown.com/a/10653133"><b>Shows</b><span>Bandsintown</span></a></li></ul>
+ <p class="tabs-hint" aria-hidden="true">↑ take one</p>
+ <div class="foot"><img src="epk-assets/shared/img/logo-white-730.webp" width="730" height="610" alt="Blahsum globe logo" loading="lazy"><span>Parkhouse photos: Avram Wolf.</span><span>Copyright © 2001-3030 BLAHSUM. All Rights Reserved.</span></div>
+</footer>
+<dialog class="lb" aria-label="Photo viewer">
+  <button class="lb-x" type="button">Close ✕</button>
+  <div class="in"><img alt=""><div class="bar"><span class="lb-cap"></span><a class="lb-dl" href="#" download>Download full-res ↓</a></div></div>
+</dialog>
+<script>/* shared tiny helpers: YouTube facade + Spotify facade + lightbox w/ View Transitions */
+(()=>{
+  const q=(s,r=document)=>[...r.querySelectorAll(s)];
+  q('[data-yt]').forEach(b=>b.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
+    f.title=b.dataset.title||'YouTube video';
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;f.className=b.className;
+    b.replaceWith(f);f.focus();
+  }));
+  q('[data-spotify]').forEach(b=>b.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.src='https://open.spotify.com/embed/'+b.dataset.spotify+'?utm_source=generator&theme=0';
+    f.title=b.dataset.title||'Spotify player';f.loading='lazy';
+    f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    f.className='spotify-frame';
+    b.replaceWith(f);
+  }));
+  const dlg=document.querySelector('dialog.lb');
+  if(!dlg) return;
+  const img=dlg.querySelector('img'),cap=dlg.querySelector('.lb-cap'),dl=dlg.querySelector('.lb-dl');
+  const vt=(fn)=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(fn):(fn(),null);
+  let from=null;
+  q('[data-full]').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.querySelector('img');from=t;
+    t.style.viewTransitionName='lb-photo';
+    vt(()=>{
+      t.style.viewTransitionName='';
+      img.src=b.dataset.full;img.alt=t.alt;
+      img.style.viewTransitionName='lb-photo';
+      cap.textContent=b.dataset.cap||t.alt;
+      if(dl){dl.href=b.dataset.orig||b.dataset.full;}
+      dlg.showModal();
+    });
+  }));
+  const close=()=>{
+    if(!dlg.open) return;
+    const t=from;
+    const tr=vt(()=>{
+      img.style.viewTransitionName='';
+      if(t) t.style.viewTransitionName='lb-photo';
+      dlg.close();
+    });
+    const done=()=>{if(t)t.style.viewTransitionName='';};
+    tr?tr.finished.then(done):done();
+  };
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.lb-x'))close();});
+  dlg.addEventListener('cancel',e=>{e.preventDefault();close();});
+})();
+</script>
+<script>(()=>{const f=document.querySelector('.flyer');const set=()=>f.style.setProperty('--scan',f.querySelector('.sheet').offsetHeight+'px');set();addEventListener('resize',set,{passive:true})})();</script>
 </body>
 </html>
